@@ -9,6 +9,12 @@ Usamos [Versionado Semántico 2.0.0](SEMVER.md) por lo que puedes usar esta libr
 Pueden aparecer cambios no liberados que se integran a la rama principal, pero no ameritan una nueva liberación de versión,
 aunque sí su incorporación en la rama principal de trabajo. Generalmente, se tratan de cambios en el desarrollo.
 
+### Mantenimiento 2026-12-14
+
+- Se permite `robrichards/xmlseclibs` 4.0 y 5.0, porque *Composer* ya no instala la versión 3.1
+  por sus alertas de seguridad.
+- En las pruebas, se habilita el modo heredado de `XMLSecurityDSig` para verificar firmas SHA-1 con la versión 5.0.
+
 ### Versión 2.0.6 2026-04-01
 
 - Se corrige la revisión del proyecto dado que *PHPStan* asume que la función `preg_grep` siempre retorna
