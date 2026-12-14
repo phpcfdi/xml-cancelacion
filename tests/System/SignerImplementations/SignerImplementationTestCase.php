@@ -110,6 +110,7 @@ abstract class SignerImplementationTestCase extends TestCase
         $document->loadXML($signedXml);
 
         $dSig = new XMLSecurityDSig();
+        $this->enableLegacyMode($dSig);
         $signature = $dSig->locateSignature($document);
         $this->assertNotNull($signature, 'Cannot locate Signature object');
 
@@ -130,5 +131,13 @@ abstract class SignerImplementationTestCase extends TestCase
         $this->assertNotNull($expectedRsaKeyValue, 'Cannot extract RSAKeyValue');
 
         $this->assertSame(1, $dSig->verify($objKey), 'Xml Signature verify fail');
+    }
+
+    /** xmlseclibs 5.0 verifies SHA-1 only on legacy mode, version 3.1 does not have it */
+    private function enableLegacyMode(object $dSig): void
+    {
+        if (method_exists($dSig, 'enableLegacyMode')) {
+            $dSig->enableLegacyMode();
+        }
     }
 }
